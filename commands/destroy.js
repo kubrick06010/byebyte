@@ -189,6 +189,13 @@ var api = module.exports = {
     fn: (opts) => {
         util.checkArguments(opts);
 
+        // The CLI handler populates len before calling fn, but consumers of
+        // the module API pass fileBuffer directly. Keep both entry points in
+        // sync so range calculation and validation use the actual file size.
+        if (opts.fileBuffer && opts.len === undefined) {
+            opts.len = opts.fileBuffer.length;
+        }
+
         const needsStream = opts.len > bufferMax;
 
         const terms = opts.min !== undefined ? ['min', 'max'] : ['start', 'stop'];
