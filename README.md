@@ -21,6 +21,43 @@ Because you like [glitch art](http://www.reddit.com/r/glitch_art) or you just ne
 
 ## Installation
 
+This fork is executed locally from the repository. Install dependencies with:
+
+```bash
+cd byebyte
+npm install
+```
+
+Run the regression tests with:
+
+```bash
+npm test
+```
+
+The CLI is invoked through `node commands/cli.js`. The examples below use
+files in the current directory and write new output files.
+
+### Quick examples
+
+```bash
+# Corrupt bytes in the whole text file
+node commands/cli.js destroy -i dada.txt -o dada-destroy.txt --min 0 --max 1 -t 100
+
+# Reorder chunks while preserving the file type
+node commands/cli.js shuffle -i dada.txt -o dada-shuffle.txt --min 0 --max 1 --chunk-min 20 --chunk-max 80
+
+# Create a valid PNG with deterministic RGB displacement
+node commands/cli.js glitch -i chavez-vader.png -o chavez-vader-glitch.png \
+  --seed chavez-01 --intensity 0.8 --bands 24 --shift 120
+
+# Recolor similar visual patterns while preserving image structure
+node commands/cli.js pattern-glitch -i chavez-vader.png -o chavez-vader-pattern.png \
+  --seed chavez-01 --palette neon --intensity 0.85
+```
+
+Use `node commands/cli.js --help` for the command list and
+`node commands/cli.js <command> --help` for command-specific options.
+
 ## `glitch` mode
 
 The `glitch` command works on decoded pixels instead of corrupting the image
@@ -46,7 +83,7 @@ node commands/cli.js pattern-glitch -i input.png -o output.png --seed dada --pal
 
 Available palettes are `neon`, `cyber`, `fire`, and `acid`.
 
-You'll need [Node.js 6](https://nodejs.org/) to run this file, so you need that installed first. You'll also need to learn [how to use a command line](http://lifehacker.com/5633909/who-needs-a-mouse-learn-to-use-the-command-line-for-almost-anything). Once you have Node, you can install byebyte pretty easily:
+For the original global installation workflow, you can install the package with:
 
 ```
 npm install -g byebyte
@@ -54,7 +91,8 @@ npm install -g byebyte
 
 ## Usage
 
-You're set up! Byebyte has two modes, **destroy** and **shuffle**, as well as a series of **global paramaters** that are necessary with every command. The global parameters are as follows:
+The original file-oriented modes are **destroy** and **shuffle**. They use the
+following range parameters:
 
 parameter | meaning | default
 ----- | ----- | -----
@@ -65,7 +103,9 @@ parameter | meaning | default
 `--start` | a specific point at the file, in bytes, at which to begin altering bytes. If specified, you cannot use --min or --max | none, required
 `--stop` | a specific point at the file, in bytes, at which to stop altering bytes. If specified, you cannot use --min or --max | none, required
 
-They're global because they are used by all commands in order to tell byebyte what file to alter as well as what portion of the file to alter.
+These range parameters tell byebyte which part of the file to alter. They apply
+to `destroy` and `shuffle`; `glitch` and `pattern-glitch` use their own options
+and always export a valid PNG.
 
 - Use `-i` or `--input` to specify the file to change, and `-o` or `--output` to specify the target path for the resulting modified file.
 - Use `--min` and `--max` to alter a percentage range of the file (for instance, `--min 0.2` and `--max 0.8` on a 200 byte file will cause changes within only bytes 40 to 160).
@@ -290,12 +330,26 @@ Video files tend to get thoroughly destroyed, but with some potentially interest
 
 ## Browser generator
 
-The fork also includes a self-contained HTML generator for the deterministic glitch modes. It processes images locally in the browser and exports PNG files.
+The fork also includes a self-contained HTML generator. It processes images
+locally in the browser and exports PNG files; no image is uploaded.
 
 ```bash
+cd byebyte
 python3 -m http.server 8080 --directory web
 ```
 
-Then open <http://localhost:8080>.
+Then open <http://localhost:8080> and choose a PNG or JPEG. Select a mode:
+
+- `PATTERN GLITCH`: recolors similar luminance/edge patterns. Choose a
+  palette and a seed to reproduce the result.
+- `RGB BANDS`: shifts the red, green and blue channels in horizontal bands.
+- `BYTE DESTROY`: visual browser adaptation that corrupts continuous pixel
+  blocks. It is intentionally visible, but does not corrupt the raw PNG
+  container like the CLI `destroy` command.
+
+Adjust the sliders, click `GENERATE`, then click `EXPORT PNG`. The same seed
+and settings produce the same result in the deterministic modes.
+
+Stop the local server with `Ctrl-C` in the terminal.
 
 Yeah? I'm glad you said so, because I happen to have a whole bunch of [glitch art resources](http://www.glitchet.com/resources) on my personal website/newsletter [Glitchet](http://www.glitchet.com/), not to mention a pretty kickass [Facebook page](http://www.facebook.com/glitchet) and [Tumblr](http://tumblr.glitchet.com). Feel free to send any feedback / questions to wayspurrchen@gmail.com.
