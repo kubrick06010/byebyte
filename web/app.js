@@ -31,7 +31,40 @@ function rgbBands() {
   for(let b=0;b<+$('bands').value;b++){const y=Math.floor(random()*h), bh=Math.max(1,Math.floor(random()*Math.max(1,h*.035*intensity))), shifts=[-1,0,1].map(()=>Math.floor((random()*2-1)*maxShift));for(let row=y;row<Math.min(h,y+bh);row++)for(let x=0;x<w;x++){const p=(row*w+x)*4;for(let c=0;c<3;c++){const sx=clamp(x+shifts[c],0,w-1);out.data[p+c]=data[(row*w+sx)*4+c];}out.data[p+3]=data[p+3];}}
   return out;
 }
-function destroyPixels() { const out=new ImageData(new Uint8ClampedArray(source.data),source.width,source.height),random=rng($('seed').value),hits=+$('times').value;for(let i=0;i<hits;i++){const p=(Math.floor(random()*source.width*source.height))*4;out.data[p]=Math.floor(random()*256);out.data[p+1]=Math.floor(random()*256);out.data[p+2]=Math.floor(random()*256);}return out; }
+function destroyPixels() {
+  const out = new ImageData(new Uint8ClampedArray(source.data), source.width, source.height);
+  const random = rng($('seed').value), w = source.width, h = source.height;
+  const intensity = +$('intensity').value / 100;
+  const hits = +$('times').value;
+  const maxHits = 2000;
+  const coverage = (0.015 + intensity * 0.285) * Math.min(1, hits / maxHits);
+  const blocks = Math.max(1, Math.min(hits, 420));
+  const targetPixels = Math.floor(w * h * coverage);
+  let corrupted = 0;
+
+  // The original command corrupts raw file bytes. In a browser canvas we can
+  // only work on decoded pixels, so emulate the visual result with contiguous
+  // horizontal byte-like runs instead of isolated invisible pixel hits.
+  for (let i = 0; i < blocks && corrupted < targetPixels; i++) {
+    const y = Math.floor(random() * h);
+    const x = Math.floor(random() * w);
+    const run = Math.max(3, Math.floor((targetPixels / blocks) * (0.35 + random() * 1.3)));
+    const height = Math.max(1, Math.floor(1 + random() * Math.max(2, h * (0.001 + intensity * 0.018))));
+    const width = Math.min(w, Math.max(3, Math.floor(run * (0.35 + random() * 1.8))));
+    const base = [Math.floor(random() * 256), Math.floor(random() * 256), Math.floor(random() * 256)];
+    for (let row = y; row < Math.min(h, y + height); row++) {
+      for (let col = x; col < Math.min(w, x + width); col++) {
+        const p = (row * w + col) * 4;
+        const channel = Math.floor(random() * 3);
+        out.data[p] = channel === 0 ? base[0] : out.data[p];
+        out.data[p + 1] = channel === 1 ? base[1] : out.data[p + 1];
+        out.data[p + 2] = channel === 2 ? base[2] : out.data[p + 2];
+      }
+    }
+    corrupted += width * height;
+  }
+  return out;
+}
 function generate(){ if(!source)return; const mode=$('mode').value, result=mode==='pattern-glitch'?patternGlitch():mode==='glitch'?rgbBands():destroyPixels();ctx.putImageData(result,0,0);$('status').textContent='GENERATED / '+mode.toUpperCase(); }
 function updateLabels(){ $('intensityValue').textContent=+$('intensity').value+'%'; $('bandsValue').textContent=$('bands').value; $('shiftValue').textContent=$('shift').value+' PX'; $('timesValue').textContent=$('times').value; }
 $('imageInput').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext('2d').drawImage(img,0,0);source=c.getContext('2d').getImageData(0,0,c.width,c.height);$('fileName').textContent=file.name;drawSource();URL.revokeObjectURL(img.src);};img.src=URL.createObjectURL(file);});
