@@ -4,6 +4,7 @@ var log = require( 'npmlog' );
 var yargs = require('yargs');
 var destroy = require('../commands/destroy');
 var shuffle = require('../commands/shuffle');
+var glitch = require('../commands/glitch');
 
 var globalOptions = {
     min: {
@@ -45,6 +46,7 @@ var globalOptions = {
 var argv = yargs
     .command(destroy)
     .command(shuffle)
+    .command(glitch)
     .demand(1)
     .options(globalOptions)
     .strict()

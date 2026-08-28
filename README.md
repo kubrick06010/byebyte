@@ -21,6 +21,19 @@ Because you like [glitch art](http://www.reddit.com/r/glitch_art) or you just ne
 
 ## Installation
 
+## `glitch` mode
+
+The `glitch` command works on decoded pixels instead of corrupting the image
+container. It applies deterministic horizontal RGB channel shifts and always
+writes a valid PNG. Use `--seed` to reproduce the same composition:
+
+```
+node commands/cli.js glitch -i input.jpg -o output.png --seed dada --intensity 0.6 --bands 12 --shift 80
+```
+
+The `--intensity`, `--bands`, and `--shift` options control the strength,
+number, and maximum displacement of the glitch bands.
+
 You'll need [Node.js 6](https://nodejs.org/) to run this file, so you need that installed first. You'll also need to learn [how to use a command line](http://lifehacker.com/5633909/who-needs-a-mouse-learn-to-use-the-command-line-for-almost-anything). Once you have Node, you can install byebyte pretty easily:
 
 ```

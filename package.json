@@ -16,8 +16,10 @@
   },
   "dependencies": {
     "bluebird": "^3.5.1",
+    "jpeg-js": "^0.4.4",
     "minimist": "^1.1.1",
     "npmlog": "^1.2.1",
+    "pngjs": "^3.4.0",
     "shuffle-array": "^1.0.1",
     "yargs": "^7.0.2"
   },
