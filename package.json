@@ -4,7 +4,8 @@
   "description": "Randomly replace bytes in your files for the sake of art",
   "main": "index.js",
   "scripts": {
-    "test": "./node_modules/.bin/tape test/*.test.js"
+    "test": "./node_modules/.bin/tape test/*.test.js",
+    "cli": "node commands/cli.js"
   },
   "bin": {
     "byebyte": "commands/cli.js"

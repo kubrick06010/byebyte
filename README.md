@@ -34,29 +34,29 @@ Run the regression tests with:
 npm test
 ```
 
-The CLI is invoked through `node commands/cli.js`. The examples below use
+The CLI is invoked consistently through `npm run cli --`. The examples below use
 files in the current directory and write new output files.
 
 ### Quick examples
 
 ```bash
 # Corrupt bytes in the whole text file
-node commands/cli.js destroy -i dada.txt -o dada-destroy.txt --min 0 --max 1 -t 100
+npm run cli -- destroy -i dada.txt -o dada-destroy.txt --min 0 --max 1 -t 100
 
 # Reorder chunks while preserving the file type
-node commands/cli.js shuffle -i dada.txt -o dada-shuffle.txt --min 0 --max 1 --chunk-min 20 --chunk-max 80
+npm run cli -- shuffle -i dada.txt -o dada-shuffle.txt --min 0 --max 1 --chunk-min 20 --chunk-max 80
 
 # Create a valid PNG with deterministic RGB displacement
-node commands/cli.js glitch -i chavez-vader.png -o chavez-vader-glitch.png \
+npm run cli -- glitch -i chavez-vader.png -o chavez-vader-glitch.png \
   --seed chavez-01 --intensity 0.8 --bands 24 --shift 120
 
 # Recolor similar visual patterns while preserving image structure
-node commands/cli.js pattern-glitch -i chavez-vader.png -o chavez-vader-pattern.png \
+npm run cli -- pattern-glitch -i chavez-vader.png -o chavez-vader-pattern.png \
   --seed chavez-01 --palette neon --intensity 0.85
 ```
 
-Use `node commands/cli.js --help` for the command list and
-`node commands/cli.js <command> --help` for command-specific options.
+Use `npm run cli -- --help` for the command list and
+`npm run cli -- <command> --help` for command-specific options.
 
 ## `glitch` mode
 
@@ -65,7 +65,7 @@ container. It applies deterministic horizontal RGB channel shifts and always
 writes a valid PNG. Use `--seed` to reproduce the same composition:
 
 ```
-node commands/cli.js glitch -i input.jpg -o output.png --seed dada --intensity 0.6 --bands 12 --shift 80
+npm run cli -- glitch -i input.jpg -o output.png --seed dada --intensity 0.6 --bands 12 --shift 80
 ```
 
 The `--intensity`, `--bands`, and `--shift` options control the strength,
@@ -78,7 +78,7 @@ alternate colors to visually similar patterns while preserving the original
 structure and alpha channel. It accepts PNG or JPEG input and exports PNG:
 
 ```
-node commands/cli.js pattern-glitch -i input.png -o output.png --seed dada --palette neon --intensity 0.75
+npm run cli -- pattern-glitch -i input.png -o output.png --seed dada --palette neon --intensity 0.75
 ```
 
 Available palettes are `neon`, `cyber`, `fire`, and `acid`.
@@ -129,7 +129,7 @@ I love you just the way you are
 
 I can destroy it with the following command:
 
-`byebyte destroy -i baby.txt -o baby_destroyed.txt --min 0 --max 1`
+`npm run cli -- destroy -i baby.txt -o baby_destroyed.txt --min 0 --max 1`
 
 This short little poem is written to a new file,` baby_destroyed.txt`, which looks like:
 
@@ -146,7 +146,7 @@ I Zove óou just the way you are
 
 You can specify *how many times* you want to replace bytes in the file by using the `--times` or `-t` flag. For instance, we can replace 100 bytes in the first half of the poem with the following command:
 
-`byebyte destroy -i baby.txt -o baby_destroyed2.txt --min 0 --max 0.5 -t 100`
+`npm run cli -- destroy -i baby.txt -o baby_destroyed2.txt --min 0 --max 0.5 -t 100`
 
 We then get:
 
@@ -164,7 +164,7 @@ Note that since the first half of the poem is only just under 90 bytes, replacin
 `destroy` also works great on images. Here's the `byebyte` "logo" after running it through `byebyte`:
 
 ```
-byebyte -i byebyte.jpg -o byebytebroke.jpg -t 100
+npm run cli -- destroy -i byebyte.jpg -o byebytebroke.jpg --min 0 --max 1 -t 100
 ```
 
 ![](http://i.imgur.com/RKgupqW.jpg)
@@ -180,7 +180,7 @@ Here's a panda:
 Here's the command:
 
 ```
-byebyte -i byebyte.jpg -o byebytebroke.jpg -t 13000 -c false
+npm run cli -- destroy -i byebyte.jpg -o byebytebroke.jpg --min 0 --max 1 -t 13000 -c false
 ```
 
 Here's the result:
@@ -232,7 +232,7 @@ The destroy command can use a "continuous mode" which means that every time a by
 
 We can turn on the continuous behavior by setting `--continuous` or `-c` to true:
 
-`byebyte destroy -i example.txt -o example_continuous.txt --min 0 --max 1 -t 200 --continuous true`
+`npm run cli -- destroy -i example.txt -o example_continuous.txt --min 0 --max 1 -t 200 --continuous true`
 
 And we get:
 
@@ -261,7 +261,7 @@ And we get:
 
 Note how many of the corruptions are clustered due to the continuous behavior. We can exaggerate the effect by affecting the random chance with the `--continous-chance` or `-C` parameters:
 
-`byebyte destroy -i example.txt -o example_continuous.txt --min 0 --max 1 -t 200 -c true -C 0.98`
+`npm run cli -- destroy -i example.txt -o example_continuous.txt --min 0 --max 1 -t 200 -c true -C 0.98`
 
 ```
 ............................................................
@@ -301,7 +301,7 @@ I love you just the way you are
 
 To shuffle this file, we can use the `shuffle` command.
 
-`byebyte shuffle -i baby.txt -o baby_shuffle.txt --min 0 --max 1 --chunk-min 20 --chunk-max 50`
+`npm run cli -- shuffle -i baby.txt -o baby_shuffle.txt --min 0 --max 1 --chunk-min 20 --chunk-max 50`
 
 The global parameters `-i`, `-o`, `--min`, and `--max` still remain the same, but there are two new required parameters, `--chunk-min` and `--chunk-max` which respectively define the minimum and maximum length that chunks should be.
 
