@@ -34,6 +34,18 @@ node commands/cli.js glitch -i input.jpg -o output.png --seed dada --intensity 0
 The `--intensity`, `--bands`, and `--shift` options control the strength,
 number, and maximum displacement of the glitch bands.
 
+## `pattern-glitch` mode
+
+`pattern-glitch` analyzes luminance and local edges, then assigns the same
+alternate colors to visually similar patterns while preserving the original
+structure and alpha channel. It accepts PNG or JPEG input and exports PNG:
+
+```
+node commands/cli.js pattern-glitch -i input.png -o output.png --seed dada --palette neon --intensity 0.75
+```
+
+Available palettes are `neon`, `cyber`, `fire`, and `acid`.
+
 You'll need [Node.js 6](https://nodejs.org/) to run this file, so you need that installed first. You'll also need to learn [how to use a command line](http://lifehacker.com/5633909/who-needs-a-mouse-learn-to-use-the-command-line-for-almost-anything). Once you have Node, you can install byebyte pretty easily:
 
 ```

@@ -5,6 +5,7 @@ var yargs = require('yargs');
 var destroy = require('../commands/destroy');
 var shuffle = require('../commands/shuffle');
 var glitch = require('../commands/glitch');
+var patternGlitch = require('../commands/pattern-glitch');
 
 var globalOptions = {
     min: {
@@ -47,6 +48,7 @@ var argv = yargs
     .command(destroy)
     .command(shuffle)
     .command(glitch)
+    .command(patternGlitch)
     .demand(1)
     .options(globalOptions)
     .strict()
