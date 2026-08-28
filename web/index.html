@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bytebender — Glitch lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="rail">
+      <div class="brand">BYTEBENDER<span>／</span></div>
+      <div class="subbrand">GLITCH LAB</div>
+      <div class="rule"></div>
+      <section class="source-section">
+        <div class="section-label">SOURCE IMAGE</div>
+        <label class="upload-zone" for="imageInput">
+          <span class="upload-mark">＋</span>
+          <span>DROP IMAGE<br>OR CLICK TO UPLOAD</span>
+        </label>
+        <input id="imageInput" type="file" accept="image/png,image/jpeg" hidden>
+        <div id="fileName" class="file-name">No image loaded</div>
+      </section>
+      <div class="rail-note">PNG / JPEG<br>LOCAL PROCESSING<br>NO UPLOADS</div>
+      <div class="rail-footer">v0.3 / EXPERIMENTAL</div>
+    </aside>
+
+    <section class="stage">
+      <div class="stage-head"><span>CANVAS / <b id="status">WAITING FOR INPUT</b></span><span id="dimensions">—</span></div>
+      <div class="canvas-frame">
+        <canvas id="canvas"></canvas>
+        <div id="emptyState" class="empty-state">LOAD AN IMAGE<br><small>THE MACHINE IS READY</small></div>
+      </div>
+      <div class="stage-foot"><span>PIXEL MODE</span><span id="renderInfo">0 × 0 / PNG</span></div>
+    </section>
+
+    <aside class="inspector">
+      <div class="section-label">MODE</div>
+      <select id="mode">
+        <option value="pattern-glitch">PATTERN GLITCH</option>
+        <option value="glitch">RGB BANDS</option>
+        <option value="destroy">BYTE DESTROY</option>
+      </select>
+
+      <label class="control-label" for="seed">SEED</label>
+      <div class="seed-row"><input id="seed" value="chavez-dada"><button id="dice" title="Randomize seed">✦</button></div>
+
+      <div id="paletteGroup">
+        <label class="control-label" for="palette">PALETTE</label>
+        <select id="palette"><option value="neon">NEON</option><option value="cyber">CYBER</option><option value="fire">FIRE</option><option value="acid">ACID</option></select>
+      </div>
+
+      <label class="control-label" for="intensity">INTENSITY <output id="intensityValue">75%</output></label>
+      <input id="intensity" type="range" min="0" max="100" value="75">
+
+      <label class="control-label" for="bands">BANDS <output id="bandsValue">12</output></label>
+      <input id="bands" type="range" min="1" max="40" value="12">
+
+      <label class="control-label" for="shift">SHIFT <output id="shiftValue">80 PX</output></label>
+      <input id="shift" type="range" min="0" max="240" value="80">
+
+      <div id="destroyGroup" class="hidden">
+        <label class="control-label" for="times">BYTE HITS <output id="timesValue">180</output></label>
+        <input id="times" type="range" min="1" max="2000" value="180">
+      </div>
+
+      <button id="generate" class="primary">GENERATE</button>
+      <button id="download" class="secondary" disabled>EXPORT PNG</button>
+      <div class="inspector-foot">ALL OPERATIONS RUN IN YOUR BROWSER<br>SEED LOCKED / OUTPUT LOSSLESS</div>
+    </aside>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

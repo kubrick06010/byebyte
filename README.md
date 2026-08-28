@@ -288,4 +288,14 @@ Video files tend to get thoroughly destroyed, but with some potentially interest
 
 # This is awesome
 
+## Browser generator
+
+The fork also includes a self-contained HTML generator for the deterministic glitch modes. It processes images locally in the browser and exports PNG files.
+
+```bash
+python3 -m http.server 8080 --directory web
+```
+
+Then open <http://localhost:8080>.
+
 Yeah? I'm glad you said so, because I happen to have a whole bunch of [glitch art resources](http://www.glitchet.com/resources) on my personal website/newsletter [Glitchet](http://www.glitchet.com/), not to mention a pretty kickass [Facebook page](http://www.facebook.com/glitchet) and [Tumblr](http://tumblr.glitchet.com). Feel free to send any feedback / questions to wayspurrchen@gmail.com.
